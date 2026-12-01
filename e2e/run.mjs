@@ -765,8 +765,10 @@ if (want("marketplace")) {
       const sent = JSON.stringify(body?.messages || []);
       check("marketplace", "Claude Code resumes the session chat-ferry imported and sends its turns to the model", !!body && sent.includes("fix the retry loop in client.go") && sent.includes("exponential backoff") && sent.includes("E2E_NEW_PROMPT"), (body ? "" : "no request reached the fake API; ") + `stderr: ${errText.slice(0, 300)} stdout: ${outText.slice(0, 300)}`);
       // Every user-only skill of the installed plugins, as plugin:skill (disable-model-invocation in its SKILL.md).
+      // Claude Code 2.1.332 also lists its built-in plugins (ids ending in @builtin), which have no installPath:
+      // 2.1.330 did not. They are not installed from any marketplace, so they are left out here.
       const userOnly = [];
-      for (const p of list) {
+      for (const p of list.filter((entry) => typeof entry.installPath === "string")) {
         const skills = path.join(p.installPath, "skills");
         for (const entry of fs.existsSync(skills) ? fs.readdirSync(skills) : []) {
           const file = path.join(skills, entry, "SKILL.md");
