@@ -498,7 +498,7 @@ if (want("automode-doctor")) {
   const userFile = path.join(ad.cfg, "settings.json");
   fs.writeFileSync(userFile, JSON.stringify({ autoMode: { allow: ["Allow running the project's own test suite"] } }, null, 2) + "\n");
   const before = fs.readFileSync(userFile);
-  const doctor = (argv) => tool("claude-automode-doctor", "bin/claude-automode-doctor.mjs", argv, { cwd: ad.project, env: { CLAUDE_CONFIG_DIR: ad.cfg } });
+  const doctor = (argv) => tool("claude-automode-doctor", "cli/claude-automode-doctor.mjs", argv, { cwd: ad.project, env: { CLAUDE_CONFIG_DIR: ad.cfg } });
   const rep = doctor(["report", "--json"]);
   const rm = parse(rep.out);
   check("automode-doctor", "report --json finds both classifier decisions, one refused as unsafe and one with no verdict from the service, and exits 1",

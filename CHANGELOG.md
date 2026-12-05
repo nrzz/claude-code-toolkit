@@ -4,6 +4,8 @@ All notable changes to Claude Code toolkit are written here. The format follows 
 
 ## [Unreleased]
 
+- The catalog and the end-to-end script name claude-automode-doctor's command at its new place, `cli/claude-automode-doctor.mjs`. The tool moved it out of `bin/` in 1.6.0, because claude.ai refuses a plugin with files in a `bin/` folder. The setup page runs each tool as `node <tool>/<path>` from `main`, so the three actions of Auto mode doctor need the new path.
+
 ## [1.8.0] - 2026-10-17
 
 - An eighteenth and a nineteenth tool. [claude-sandbox-doctor](https://github.com/nrzz/claude-sandbox-doctor) says whether Claude Code's Bash sandbox can work on the machine, shows the merged sandbox settings with their files, says why a command runs inside the sandbox, outside it or not at all, and lints the sandbox settings that never take effect; its answers were put to six Claude Code versions in CI. [claude-windows-doctor](https://github.com/nrzz/claude-windows-doctor) says which shell the Bash tool gets on Windows and why, lists every `claude` on the machine, and finds the setup problems behind common Windows issues; `fix --git-bash` sets `CLAUDE_CODE_GIT_BASH_PATH` and `undo` takes it out. Both are on-demand tools on the setup page whose buttons only read (sandbox doctor: check, show and lint; windows doctor: check) and plugins in this marketplace with one user-only skill each.

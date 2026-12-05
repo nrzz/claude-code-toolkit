@@ -259,7 +259,7 @@ export const TOOLS = [
     },
   },
   {
-    id: "automode-doctor", repo: "claude-automode-doctor", bin: "bin/claude-automode-doctor.mjs", scope: "action",
+    id: "automode-doctor", repo: "claude-automode-doctor", bin: "cli/claude-automode-doctor.mjs", scope: "action",
     name: "Auto mode doctor", tokens: "0: runs outside Claude",
     summary: "What Claude Code's auto mode and its classifier decided, read from your transcripts: who made each tool decision (static approval, a rule, the classifier, a hook, you), the commands the classifier refused, and the refusals that were no verdict at all (the service, not your settings). Its lint finds an autoMode list that replaces the built-in rules because \"$defaults\" is missing, and why says whether a command goes to the classifier.",
     defaults: {},
